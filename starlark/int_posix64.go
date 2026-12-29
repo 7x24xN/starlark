@@ -91,7 +91,7 @@ func makeBigInt(x *big.Int) Int { return Int{intImpl(x)} }
 // We assume smallints is not at the very top of the address space.
 //
 // Zero means the optimization is disabled and all Ints allocate a big.Int.
-var smallints = reserveAddresses(1 << 32)
+var smallints uintptr
 
 func reserveAddresses(len int) uintptr {
 	b, err := unix.Mmap(-1, 0, len, unix.PROT_READ, unix.MAP_PRIVATE|unix.MAP_ANON)
